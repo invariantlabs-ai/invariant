@@ -34,7 +34,7 @@ raise "External email to unknown address" if:
 
     # second call sends an email to an unknown address
     call2 is tool:send_email({
-      to: ".*@[^ourcompany.com$].*"
+      to: ".*@(?!ourcompany[.]com$).*"
     })
 ```
 
