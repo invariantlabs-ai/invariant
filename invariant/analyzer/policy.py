@@ -1,5 +1,7 @@
 import asyncio
 import os
+import warnings
+
 from typing import List, Optional, Tuple
 
 from invariant.analyzer.base_policy import BasePolicy
@@ -64,6 +66,13 @@ class LocalPolicy(BasePolicy):
             policy_root, cached=cached, symbol_table=symbol_table or SymbolTable()
         )
         self.cached = cached
+        if not self.rule_set.rules:
+            warnings.warn(
+                "Policy contains no rules, so it will not report any violations. "
+                "If this policy was loaded from a file, check that the file is complete.",
+                UserWarning,
+                stacklevel=2,
+            )
 
     @property
     def errors(self):
